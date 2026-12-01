@@ -1,5 +1,6 @@
 package com.vicente.escuela.mappers;
 
+import com.vicente.escuela.dto.alumnos.AlumnoRequest;
 import com.vicente.escuela.dto.datos.DatosCurso;
 import com.vicente.escuela.dto.datos.DatosMaestro;
 import com.vicente.escuela.dto.maestros.MaestroRequest;
@@ -19,7 +20,7 @@ public class MaestroMapper implements CommonMapper<MaestroRequest, MaestroRespon
     private final CursoMapper cursoMapper;
 
     @Override
-    public Maestro requestAEntidad(MaestroRequest request) {
+    public Maestro requestAEntidad(AlumnoRequest request, String s, String string) {
         return request == null
                 ? null
                 : Maestro.crear(

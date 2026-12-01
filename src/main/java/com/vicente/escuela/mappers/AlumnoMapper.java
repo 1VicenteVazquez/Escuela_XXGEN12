@@ -2,7 +2,6 @@ package com.vicente.escuela.mappers;
 
 import com.vicente.escuela.dto.alumnos.AlumnoRequest;
 import com.vicente.escuela.dto.alumnos.AlumnoResponse;
-import com.vicente.escuela.dto.datos.DatosAlumno;
 import com.vicente.escuela.dto.datos.DatosCalificacion;
 import com.vicente.escuela.entities.Alumno;
 import com.vicente.escuela.utils.StringCustomUtils;
@@ -15,7 +14,7 @@ public class AlumnoMapper implements CommonMapper<AlumnoRequest, AlumnoResponse,
 
     // Solo datos personales: email y matrícula los asigna el service después
     @Override
-    public Alumno requestAEntidad(AlumnoRequest request) {
+    public Alumno requestAEntidad(AlumnoRequest request, String s, String string) {
         return request == null
                 ? null
                 : Alumno.crear(

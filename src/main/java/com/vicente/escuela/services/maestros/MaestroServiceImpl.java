@@ -51,7 +51,7 @@ public class MaestroServiceImpl implements MaestroService {
 
         validarDatosUnicos(request);
 
-        Maestro maestro = maestroMapper.requestAEntidad(request);
+        Maestro maestro = maestroMapper.requestAEntidad(request, generarEmail(request), generarMatricula(request));
         maestroRepository.saveAndFlush(maestro);
 
         log.info("Nuevo Maestro {} registrado", maestro.obtenerNombreCompleto());

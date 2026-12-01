@@ -41,8 +41,20 @@ public class AlumnoServiceImpl implements AlumnoService {
 
     @Override
     public AlumnoResponse registrar(AlumnoRequest request) {
-        return null;
+        log.info("Registrando nuevo alumno...");
+
+        Alumno alumno = alumnoMapper.requestAEntidad(
+                request,
+                generarEmail(request),
+                generarMatricula(request));
+
+        alumnoRepository.saveAndFlush(alumno);
+
+        log.info("Nuevo alumno {} registrado", alumno.obtenerNombreCompleto());
+
+        return alumnoMapper.entidadAResponse(alumno);
     }
+
 
     @Override
     public AlumnoResponse actualizar(AlumnoRequest request, Long id) {
