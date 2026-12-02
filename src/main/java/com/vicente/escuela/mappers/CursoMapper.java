@@ -1,6 +1,5 @@
 package com.vicente.escuela.mappers;
 
-import com.vicente.escuela.dto.alumnos.AlumnoRequest;
 import com.vicente.escuela.dto.cursos.CursoRequest;
 import com.vicente.escuela.dto.cursos.CursoResponse;
 import com.vicente.escuela.dto.datos.DatosCurso;
@@ -11,10 +10,13 @@ import org.springframework.stereotype.Component;
 public class CursoMapper implements CommonMapper<CursoRequest, CursoResponse, Curso> {
 
     @Override
-    public Curso requestAEntidad(AlumnoRequest request, String s, String string) {
+    public Curso requestAEntidad(CursoRequest request) {
         return request == null
                 ? null
-                : Curso.crear(request.nombre(), request.descripcion(), request.creditos());
+                : Curso.crear(
+                request.nombre(),
+                request.descripcion(),
+                request.creditos());
     }
 
     @Override

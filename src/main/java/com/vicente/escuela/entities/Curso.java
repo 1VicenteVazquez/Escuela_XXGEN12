@@ -47,7 +47,7 @@ public class Curso {
 
         return Curso.builder()
                 .nombre(nombre.trim())
-                .descripcion(limpiarDescripcion(descripcion))
+                .descripcion((descripcion))
                 .creditos(creditos)
                 .build();
     }
@@ -56,7 +56,7 @@ public class Curso {
         validarDatos(nombre, descripcion, creditos);
 
         this.nombre = nombre.trim();
-        this.descripcion = limpiarDescripcion(descripcion);
+        this.descripcion = (descripcion);
         this.creditos = creditos;
     }
 

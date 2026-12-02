@@ -1,6 +1,5 @@
 package com.vicente.escuela.mappers;
 
-import com.vicente.escuela.dto.alumnos.AlumnoRequest;
 import com.vicente.escuela.dto.datos.DatosCurso;
 import com.vicente.escuela.dto.datos.DatosMaestro;
 import com.vicente.escuela.dto.maestros.MaestroRequest;
@@ -20,10 +19,10 @@ public class MaestroMapper implements CommonMapper<MaestroRequest, MaestroRespon
     private final CursoMapper cursoMapper;
 
     @Override
-    public Maestro requestAEntidad(AlumnoRequest request, String s, String string) {
+    public Maestro requestAEntidad(MaestroRequest request) {
         return request == null
                 ? null
-                : Maestro.crear(
+                :Maestro.crear(
                 request.nombre(),
                 request.apellidoPaterno(),
                 request.apellidoMaterno(),
@@ -54,16 +53,20 @@ public class MaestroMapper implements CommonMapper<MaestroRequest, MaestroRespon
     }
 
     public DatosMaestro entidadADatosMaestro(Maestro maestro) {
-        return maestro == null
-                ? null
-                : new DatosMaestro(
-                maestro.obtenerNombreCompleto(),
-                maestro.getEmail(),
-                telefonoComoTexto(maestro));
+        return null;
     }
 
-    private String telefonoComoTexto(Maestro maestro) {
-        return maestro.getTelefono();
-    }
+//    public DatosMaestro entidadADatosMaestro(Maestro maestro) {
+//        return maestro == null
+//                ? null
+//                : new DatosMaestro(
+//                maestro.obtenerNombreCompleto(),
+//                maestro.getEmail(),
+//                telefonoComoTexto(maestro));
+//    }
+//
+//    private String telefonoComoTexto(Maestro maestro) {
+//        return maestro.getTelefono();
+//    }
 }
 

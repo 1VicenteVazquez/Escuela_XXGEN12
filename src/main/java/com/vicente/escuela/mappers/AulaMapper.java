@@ -1,6 +1,5 @@
 package com.vicente.escuela.mappers;
 
-import com.vicente.escuela.dto.alumnos.AlumnoRequest;
 import com.vicente.escuela.dto.aulas.AulaRequest;
 import com.vicente.escuela.dto.aulas.AulaResponse;
 import com.vicente.escuela.dto.datos.DatosAula;
@@ -11,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class AulaMapper implements CommonMapper<AulaRequest, AulaResponse, Aula> {
 
     @Override
-    public Aula requestAEntidad(AlumnoRequest request, String s, String string) {
+    public Aula requestAEntidad(AulaRequest request) {
         return request == null
                 ? null
                 : Aula.crear(request.nombre(), request.capacidad());
@@ -22,15 +21,19 @@ public class AulaMapper implements CommonMapper<AulaRequest, AulaResponse, Aula>
         return aula == null
                 ? null
                 : new AulaResponse(
-                aula.getId(),
-                aula.getNombre(),
-                aula.getCapacidad());
+                    aula.getId(),
+                    aula.getNombre(),
+                    aula.getCapacidad());
     }
 
-    // Resumen sin id, para anidar en GrupoResponse
     public DatosAula entidadADatosAula(Aula aula) {
-        return aula == null
-                ? null
-                : new DatosAula(aula.getNombre(), aula.getCapacidad());
+        return null;
     }
+
+//    // Resumen sin id, para anidar en GrupoResponse
+//    public DatosAula entidadADatosAula(Aula aula) {
+//        return aula == null
+//                ? null
+//                : new DatosAula(aula.getNombre(), aula.getCapacidad());
+//    }
 }

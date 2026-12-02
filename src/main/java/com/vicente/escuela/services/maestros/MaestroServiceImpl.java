@@ -8,7 +8,6 @@ import com.vicente.escuela.exceptions.EntidadRelacionadaException;
 import com.vicente.escuela.mappers.MaestroMapper;
 import com.vicente.escuela.repositories.GrupoRepository;
 import com.vicente.escuela.repositories.MaestroRepository;
-// import com.vicente.escuela.utils.ServiceUtils; // <-- Descomenta y ajusta si está en otro paquete
 import com.vicente.escuela.utils.ServiceUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -51,7 +50,7 @@ public class MaestroServiceImpl implements MaestroService {
 
         validarDatosUnicos(request);
 
-        Maestro maestro = maestroMapper.requestAEntidad(request, generarEmail(request), generarMatricula(request));
+        Maestro maestro = maestroMapper.requestAEntidad(request);
         maestroRepository.saveAndFlush(maestro);
 
         log.info("Nuevo Maestro {} registrado", maestro.obtenerNombreCompleto());
