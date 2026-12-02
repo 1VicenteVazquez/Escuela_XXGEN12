@@ -21,15 +21,19 @@ public class AulaMapper implements CommonMapper<AulaRequest, AulaResponse, Aula>
         return aula == null
                 ? null
                 : new AulaResponse(
-                aula.getId(),
-                aula.getNombre(),
-                aula.getCapacidad());
+                    aula.getId(),
+                    aula.getNombre(),
+                    aula.getCapacidad());
     }
 
-    // Resumen sin id, para anidar en GrupoResponse
     public DatosAula entidadADatosAula(Aula aula) {
-        return aula == null
-                ? null
-                : new DatosAula(aula.getNombre(), aula.getCapacidad());
+        return null;
     }
+
+//    // Resumen sin id, para anidar en GrupoResponse
+//    public DatosAula entidadADatosAula(Aula aula) {
+//        return aula == null
+//                ? null
+//                : new DatosAula(aula.getNombre(), aula.getCapacidad());
+//    }
 }

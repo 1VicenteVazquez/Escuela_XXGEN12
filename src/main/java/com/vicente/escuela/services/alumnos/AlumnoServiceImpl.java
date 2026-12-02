@@ -3,8 +3,10 @@ package com.vicente.escuela.services.alumnos;
 import com.vicente.escuela.dto.alumnos.AlumnoRequest;
 import com.vicente.escuela.dto.alumnos.AlumnoResponse;
 import com.vicente.escuela.entities.Alumno;
+import com.vicente.escuela.exceptions.EntidadRelacionadaException;
 import com.vicente.escuela.mappers.AlumnoMapper;
 import com.vicente.escuela.repositories.AlumnoRepository;
+import com.vicente.escuela.repositories.InscripcionRepository;
 import com.vicente.escuela.utils.ServiceUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,8 +22,9 @@ import java.util.List;
 public class AlumnoServiceImpl implements AlumnoService {
 
     private final AlumnoRepository alumnoRepository;
-
+    private final InscripcionRepository inscripcionRepository;
     private final AlumnoMapper alumnoMapper;
+
 
     @Override
     @Transactional(readOnly = true)
@@ -41,17 +44,66 @@ public class AlumnoServiceImpl implements AlumnoService {
 
     @Override
     public AlumnoResponse registrar(AlumnoRequest request) {
-        return null;
+        log.info("Registrando nuevo alumno...");
+
+        Alumno alumno = alumnoMapper.requestAEntidad(
+                request,
+                generarEmail(request),
+                generarMatricula(request));
+
+        alumnoRepository.saveAndFlush(alumno);
+
+        log.info("Nuevo alumno {} registrado", alumno.obtenerNombreCompleto());
+
+        return alumnoMapper.entidadAResponse(alumno);
     }
+
 
     @Override
     public AlumnoResponse actualizar(AlumnoRequest request, Long id) {
-        return null;
+
+        Alumno alumno = obtenerAlumno(id);
+
+        if (alumno.cambioEnDatos(
+                request.nombre(),
+                request.apellidoPaterno(),
+                request.apellidoMaterno()
+        )) {
+
+            log.info("Actualizando alumno con id: {}", id);
+
+            alumno.actualizar(
+                    request.nombre(),
+                    request.apellidoPaterno(),
+                    request.apellidoMaterno(),
+                    generarEmail(request),
+                    generarMatricula(request));
+
+            alumnoRepository.saveAndFlush(alumno);
+
+            log.info("Datos del alumno {} actualizados",
+                    alumno.obtenerNombreCompleto());
+        }
+
+        return alumnoMapper.entidadAResponse(alumno);
     }
 
     @Override
     public void eliminar(Long id) {
 
+        Alumno alumno = obtenerAlumno(id);
+
+        log.info("Eliminando alumno con id: {}", id);
+
+        if (inscripcionRepository.existsByAlumnoId(id))
+            throw new EntidadRelacionadaException(
+                    "No se puede eliminar el alumno ya que"+
+                            "tiene inscripciones asignadas");
+
+        alumnoRepository.delete(alumno);
+        alumnoRepository.flush();
+
+        log.info("Alumno {} eliminado", alumno.obtenerNombreCompleto());
     }
 
 

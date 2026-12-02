@@ -101,7 +101,7 @@ public class Alumno {
         StringCustomUtils.validarTamanio(email,1 , 100,
                 "El email es requerido y debe tener entre 1 y 100 caracteres");
 
-        StringCustomUtils.validarTamanio(email,10 , 10,
+        StringCustomUtils.validarTamanio(matricula, 10, 10,
                 "La matricula es requerido y debe tener exactamente 10 caracteres");
 
         this.email = email.toLowerCase().trim();
@@ -127,6 +127,7 @@ public class Alumno {
                 .nombre(nombre.trim())
                 .apellidoPaterno(apellidoPaterno.trim())
                 .apellidoMaterno(apellidoMaterno.trim())
+                .fechaIngreso(LocalDate.now())
                 .build();
     }
 

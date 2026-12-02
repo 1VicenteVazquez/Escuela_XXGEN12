@@ -11,20 +11,22 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class AlumnoMapper implements CommonMapper<AlumnoRequest, AlumnoResponse, Alumno> {
+public class AlumnoMapper {
 
     // Solo datos personales: email y matrícula los asigna el service después
-    @Override
-    public Alumno requestAEntidad(AlumnoRequest request) {
-        return request == null
-                ? null
-                : Alumno.crear(
+    public Alumno requestAEntidad(AlumnoRequest request, String email, String matricula) {
+        if (request == null) {
+            return null;
+        }
+
+        Alumno alumno = Alumno.crear(
                 request.nombre(),
                 request.apellidoPaterno(),
                 request.apellidoMaterno());
+        alumno.asignarDatosAcademicos(email, matricula);
+        return alumno;
     }
 
-    @Override
     public AlumnoResponse entidadAResponse(Alumno entidad) {
 
         return entidad == null
@@ -52,5 +54,15 @@ public class AlumnoMapper implements CommonMapper<AlumnoRequest, AlumnoResponse,
                                 ? inscripcion.getCalificacion().getCalificacion()
                                 : null
                 )).toList();
+    }
+
+    public DatosAlumno entidadADatosAlumno(Alumno alumno) {
+        return alumno == null
+                ? null
+                : new DatosAlumno(
+                alumno.obtenerNombreCompleto(),
+                alumno.getMatricula(),
+                alumno.getEmail(),
+                StringCustomUtils.localDateAString(alumno.getFechaIngreso()));
     }
 }

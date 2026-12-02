@@ -19,11 +19,11 @@ public interface MaestroRepository extends JpaRepository<Maestro, Long> {
 
     boolean existsByTelefonoAndIdNot(String telefono, Long id);
 
-    @Override
-    @EntityGraph(attributePaths = {"grupos", "grupos.curso"})
-    List<Maestro> findAll();
-
-    @Override
-    @EntityGraph(attributePaths = {"grupos", "grupos.curso"})
-    Optional<Maestro> findById(Long id);
+//    @Override
+//    @EntityGraph(attributePaths = {"grupos", "grupos.curso"})
+//    List<Maestro> findAll();
+//
+//    @Override
+//    @EntityGraph(attributePaths = {"grupos", "grupos.curso"})
+//    Optional<Maestro> findById(Long id);
 }

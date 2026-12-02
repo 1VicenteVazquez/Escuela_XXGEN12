@@ -13,7 +13,10 @@ public class CursoMapper implements CommonMapper<CursoRequest, CursoResponse, Cu
     public Curso requestAEntidad(CursoRequest request) {
         return request == null
                 ? null
-                : Curso.crear(request.nombre(), request.descripcion(), request.creditos());
+                : Curso.crear(
+                request.nombre(),
+                request.descripcion(),
+                request.creditos());
     }
 
     @Override
