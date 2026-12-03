@@ -64,8 +64,11 @@ public class Curso {
         StringCustomUtils.validarTamanio(nombre, 3, 100,
                 "El nombre del curso debe contener entre 3 y 100 caracteres");
         validarDescripcion(descripcion);
-        ValoresNumericosUtils.validarEnteroEnRango(creditos, 1, 99,
-                "Los créditos son requeridos y deben estar entre 1 y 99");
+
+        if (creditos == null || creditos < 1 || creditos > 99) {
+            throw new DatoInvalidoException(
+                    "Los créditos son requeridos y deben estar entre 1 y 99");
+        }
     }
 
     // La descripción es opcional: si viene, no puede exceder el máximo

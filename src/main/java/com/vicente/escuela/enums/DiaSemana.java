@@ -32,7 +32,7 @@ public enum DiaSemana {
                 return diaSemana;
         }
 
-        throw new RecursoNoEncontradoException(
+        throw new DatoInvalidoException(
                 "No existe un día de la semana con la descripción: " + descripcion);
     }
 }

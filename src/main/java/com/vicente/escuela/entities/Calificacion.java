@@ -1,5 +1,6 @@
 package com.vicente.escuela.entities;
 
+import com.vicente.escuela.exceptions.DatoInvalidoException;
 import com.vicente.escuela.utils.ValidacionUtils;
 import com.vicente.escuela.utils.ValoresNumericosUtils;
 import jakarta.persistence.Column;
@@ -41,28 +42,42 @@ public class Calificacion {
     private BigDecimal calificacion;
 
     @Column(name = "FECHA_REGISTRO", nullable = false)
-    private LocalDate fechaRegistro =LocalDate.now();
+    private LocalDate fechaRegistro = LocalDate.now();
 
-    public static Calificacion crear(Inscripcion inscripcion, BigDecimal nota) {
+
+
+    public static Calificacion crear(Inscripcion inscripcion, BigDecimal puntuacion) {
         ValidacionUtils.validarRequerido(inscripcion, "La inscripción es requerida");
-        validarNota(nota);
+        validarDatos(puntuacion);
 
         Calificacion calificacion = Calificacion.builder()
                 .inscripcion(inscripcion)
-                .calificacion(nota)
+                .calificacion(puntuacion)
                 .fechaRegistro(LocalDate.now())
                 .build();
         inscripcion.asignarCalificacion(calificacion);
         return calificacion;
     }
 
-    public void actualizar(BigDecimal nota) {
-        validarNota(nota);
-        this.calificacion = nota;
+    public void actualizar(Inscripcion inscripcion, BigDecimal puntuacion) {
+        ValidacionUtils.validarRequerido(inscripcion, "La inscripción es requerida");
+        validarDatos(puntuacion);
+
+        this.inscripcion.asignarCalificacion(null);
+        this.inscripcion = inscripcion;
+        inscripcion.asignarCalificacion(this);
+        this.calificacion = puntuacion;
     }
 
-    private static void validarNota(BigDecimal nota) {
-        ValoresNumericosUtils.validarBigDecimalEnRango(nota, BigDecimal.ZERO, BigDecimal.TEN,
-                "La calificación es requerida y debe estar entre 0 y 10");
+    private static void validarDatos(BigDecimal nota) {
+        if (nota == null || nota.compareTo(BigDecimal.ZERO) < 0
+                || nota.compareTo(BigDecimal.TEN) > 0) {
+            throw new DatoInvalidoException(
+                    "La calificación es requerida y debe estar entre 0 y 10");
+        }
     }
+//    private static void validarDatos(BigDecimal nota) {
+//        ValoresNumericosUtils.validarBigDecimalEnRango(nota, BigDecimal.ZERO, BigDecimal.TEN,
+//                "La calificación es requerida y debe estar entre 0 y 10"  );
+//    }
 }

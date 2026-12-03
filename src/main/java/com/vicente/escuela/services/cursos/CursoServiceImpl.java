@@ -4,6 +4,7 @@ import com.vicente.escuela.dto.cursos.CursoRequest;
 import com.vicente.escuela.dto.cursos.CursoResponse;
 import com.vicente.escuela.entities.Curso;
 import com.vicente.escuela.mappers.CursoMapper;
+import com.vicente.escuela.mappers.HorarioMapper;
 import com.vicente.escuela.repositories.CursoRepository;
 import com.vicente.escuela.utils.ServiceUtils;
 import lombok.RequiredArgsConstructor;

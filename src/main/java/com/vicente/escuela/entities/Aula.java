@@ -1,5 +1,6 @@
 package com.vicente.escuela.entities;
 
+import com.vicente.escuela.exceptions.DatoInvalidoException;
 import com.vicente.escuela.utils.StringCustomUtils;
 import com.vicente.escuela.utils.ValoresNumericosUtils;
 import jakarta.persistence.Column;
@@ -62,7 +63,20 @@ public class Aula {
     private static void validarDatos(String nombre, Integer capacidad) {
         StringCustomUtils.validarTamanio(nombre, 2, 30,
                 "El nombre del aula debe contener entre 2 y 30 caracteres");
-        ValoresNumericosUtils.validarEnteroEnRango(capacidad, 1, 9999,
-                "La capacidad es requerida y debe estar entre 1 y 9999");
-    }
-}
+
+        if (capacidad == null || capacidad < 1 || capacidad > 9999) {
+            throw new DatoInvalidoException(
+                    "La capacidad es requerida y debe estar entre 1 y 9999");
+
+        }
+
+//    private static void validarDatos(String nombre, Integer capacidad) {
+//        StringCustomUtils.validarTamanio(nombre, 2, 30,
+//                "El nombre del aula debe contener entre 2 y 30 caracteres");
+//        ValoresNumericosUtils.validarEnteroEnRango(capacidad, 1, 9999,
+//                "La capacidad es requerida y debe estar entre 1 y 9999");
+//    }
+
+
+
+}}

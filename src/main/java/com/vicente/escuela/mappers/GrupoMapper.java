@@ -34,7 +34,9 @@ public class GrupoMapper {
                 cursoMapper.entidadADatosCurso(grupo.getCurso()),
                 maestroMapper.entidadADatosMaestro(grupo.getMaestro()),
                 aulaMapper.entidadADatosAula(grupo.getAula()),
-                grupo.getHorarios().stream().map(horario -> horario.descripcionHorario()).toList(),
+                grupo.getHorarios()
+                        .stream()
+                        .map(horario -> horario.descripcionHorario()).toList(),
                 grupo.getPeriodo());
     }
 
@@ -43,9 +45,9 @@ public class GrupoMapper {
         return grupo == null
                 ? null
                 : new DatosGrupo(
-                grupo.getCurso().getNombre(),
-                grupo.getMaestro().obtenerNombreCompleto(),
-                grupo.getAula().getNombre(),
-                grupo.getPeriodo());
+                    grupo.getCurso().getNombre(),
+                    grupo.getMaestro().obtenerNombreCompleto(),
+                    grupo.getAula().getNombre(),
+                    grupo.getPeriodo());
     }
 }

@@ -14,8 +14,8 @@ import java.util.List;
 @Entity
 @Table(name = "GRUPOS", uniqueConstraints = @UniqueConstraint(
         name = "GRUPO_CU_MA_AU_PE_UK",
-        columnNames = {"ID_CURSO", "ID_MAESTRO", "ID_AULA", "PERIODO"}
-))
+        columnNames = {"ID_CURSO", "ID_MAESTRO", "ID_AULA", "PERIODO"})
+)
 
 
 @NoArgsConstructor
@@ -45,7 +45,7 @@ public class Grupo {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ID_AULA", nullable = false)
     private Aula aula;
-
+//----------------------------------------------------------------
     @Builder.Default
     @OneToMany(mappedBy = "grupo", fetch = FetchType.LAZY)
     private List<Horario> horarios = new ArrayList<>();
@@ -54,6 +54,8 @@ public class Grupo {
     @OneToMany(mappedBy = "grupo", fetch = FetchType.LAZY)
     private List<Inscripcion> inscripciones = new ArrayList<>();
 
+
+    //-----------------------------------------------------------------
     public static Grupo crear(String periodo, Curso curso, Maestro maestro, Aula aula) {
         validarDatos(periodo, curso, maestro, aula);
 

@@ -57,7 +57,8 @@ public class Maestro {
                 "El email es requerido y debe tener entre 8 y 100 caracteres");
 
         StringCustomUtils.validarTamanio(telefono, 10, 10,
-                "El teléfono es requerido y debe tener exactamente 10 dígitos");
+                "El teléfono es requerido y" +
+                        " debe tener exactamente 10 dígitos");
     }
 
     public void actualizar(String nombre, String apellidoPaterno,
@@ -88,8 +89,8 @@ public class Maestro {
 
     public String obtenerNombreCompleto() {
         return String.join(" ",
-                this.getNombre(),
-                this.getApellidoPaterno(),
-                this.getApellidoMaterno());
+                nombre,
+                apellidoPaterno,
+                apellidoMaterno);
     }
 }

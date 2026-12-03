@@ -53,7 +53,12 @@ public class MaestroMapper implements CommonMapper<MaestroRequest, MaestroRespon
     }
 
     public DatosMaestro entidadADatosMaestro(Maestro maestro) {
-        return null;
+        return maestro == null
+                ? null
+                : new DatosMaestro(
+                maestro.obtenerNombreCompleto(),
+                maestro.getEmail(),
+                maestro.getTelefono());
     }
 
 //    public DatosMaestro entidadADatosMaestro(Maestro maestro) {
