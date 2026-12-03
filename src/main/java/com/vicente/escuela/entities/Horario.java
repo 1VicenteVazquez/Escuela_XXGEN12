@@ -51,6 +51,8 @@ public class Horario {
     @Column(name = "HORA_FIN", length = 5, nullable = false)
     private String horaFin;
 
+
+
     public static Horario crear(Grupo grupo, DiaSemana dia, String horaInicio, String horaFin) {
         validarDatos(grupo, dia, horaInicio, horaFin);
 

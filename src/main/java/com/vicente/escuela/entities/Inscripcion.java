@@ -41,6 +41,7 @@ public class Inscripcion {
     private Calificacion calificacion;
 
     public void asignarCalificacion(Calificacion calificacion) {
+
         this.calificacion = calificacion;
     }
 
@@ -54,8 +55,17 @@ public class Inscripcion {
                 .build();
     }
 
+    public void actualizar(Alumno alumno, Grupo grupo) {
+        validarDatos(alumno, grupo);
+
+        this.alumno = alumno;
+        this.grupo = grupo;
+    }
+
     private static void validarDatos(Alumno alumno, Grupo grupo) {
-        ValidacionUtils.validarRequerido(alumno, "El alumno es requerido");
-        ValidacionUtils.validarRequerido(grupo, "El grupo es requerido");
+        ValidacionUtils.validarRequerido(alumno,
+                "El alumno es requerido");
+        ValidacionUtils.validarRequerido(grupo,
+                "El grupo es requerido");
     }
 }

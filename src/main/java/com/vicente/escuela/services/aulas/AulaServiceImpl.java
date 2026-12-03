@@ -5,9 +5,11 @@ import com.vicente.escuela.dto.aulas.AulaRequest;
 import com.vicente.escuela.dto.aulas.AulaResponse;
 
 import com.vicente.escuela.entities.Aula;
-
+import com.vicente.escuela.exceptions.ConflictoException;
+import com.vicente.escuela.exceptions.EntidadRelacionadaException;
 import com.vicente.escuela.mappers.AulaMapper;
 import com.vicente.escuela.repositories.AulaRepository;
+import com.vicente.escuela.repositories.GrupoRepository;
 import com.vicente.escuela.utils.ServiceUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,6 +26,7 @@ public class AulaServiceImpl implements AulaService{
 
     private final AulaMapper aulaMapper;
     private final AulaRepository aulaRepository;
+    private final GrupoRepository grupoRepository;
 
     @Override
     @Transactional(readOnly = true)
@@ -48,6 +51,11 @@ public class AulaServiceImpl implements AulaService{
         log.info("Registrando Aulas");
 //        validarDatosUnicos(request);
 
+        if (aulaRepository.existsByNombreIgnoreCase(request.nombre().trim())) {
+            throw new ConflictoException(
+                    "Ya existe un Aula registrada con ese nombre: " + request.nombre());
+        }
+
         Aula aula = aulaMapper.requestAEntidad(request);
         aulaRepository.saveAndFlush(aula);
 
@@ -59,12 +67,12 @@ public class AulaServiceImpl implements AulaService{
 
     @Override
     public AulaResponse actualizar(AulaRequest request, Long id) {
+        log.info("Obteniedno Aula con id: {}", id);
         Aula aula = obtenerAula(id);
 
-        log.info("Actualizando Aula con id: {}", id);
+        validarNombreUnico(request.nombre(), id);
 
-        // Se pasa el 'id' para ignorar al mismo maestro en la validación
-//        validarDatosUnicos(request, id);
+        log.info("Actualizando Aula con id: {}", id);
 
         aula.actualizar(
                 request.nombre(),
@@ -84,6 +92,11 @@ public class AulaServiceImpl implements AulaService{
 
         log.info("Eliminando aula con el id: {}", id);
 
+        if(grupoRepository.existsByAulaId(id)){
+            throw new EntidadRelacionadaException(
+                    "No se puede eliminar el aula por que tiene grupos relacionados ");
+        }
+
         aulaRepository.delete(aula);
         aulaRepository.flush();
 
@@ -98,19 +111,14 @@ public class AulaServiceImpl implements AulaService{
         );
     }
 
-//    private void validarDatosUnicos(AlumnoRequest request) {
-//        log.info("Validando un email unico....");
-//
-//        if (aulaRepository.existsByEmailIgnoreCase(request.email().trim())) {
-//            throw new ConflictoException("Ya existe un maestro registrado con ese email: " + request.email());
-//        }
-//
-//        log.info("Validando un telefono unico....");
-//
-//        if (aulaRepository.existsByTelefono(request.telefono().trim())) {
-//            throw new ConflictoException("Ya existe un maestro registrado con ese telefono: " + request.telefono());
-//        }
-//    }
+    private void validarNombreUnico(String nombre, Long id){
+        log.info("Validando que el nombre del Aula sea unico");
+
+        if (aulaRepository.existsByNombreIgnoreCaseAndIdNot(nombre.trim(), id)){
+            throw new ConflictoException("" +
+                    "Ya existe un Aula registrada con ese nombre: " + nombre);
+        }
+    }
 
 
 }

@@ -18,7 +18,11 @@ public class HorarioMapper {
     public Horario requestAEntidad(HorarioRequest request, Grupo grupo, DiaSemana dia) {
         return request == null
                 ? null
-                : Horario.crear(grupo, dia, request.horaInicio(), request.horaFin());
+                : Horario.crear(
+                        grupo,
+                        dia,
+                        request.horaInicio(),
+                        request.horaFin());
     }
 
     public HorarioResponse entidadAResponse(Horario horario) {

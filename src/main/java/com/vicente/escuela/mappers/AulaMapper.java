@@ -27,7 +27,9 @@ public class AulaMapper implements CommonMapper<AulaRequest, AulaResponse, Aula>
     }
 
     public DatosAula entidadADatosAula(Aula aula) {
-        return null;
+        return aula == null
+                ? null
+                : new DatosAula(aula.getNombre(), aula.getCapacidad());
     }
 
 //    // Resumen sin id, para anidar en GrupoResponse

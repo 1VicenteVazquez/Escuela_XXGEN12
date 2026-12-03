@@ -32,7 +32,8 @@ public class Alumno {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID_ALUMNO")
+    @Column(name = "ID_ALUMNO"
+    )
     private Long id;
 
     @Column(name = "NOMBRE", length = 50, nullable = false)
