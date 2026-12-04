@@ -39,7 +39,8 @@ public class AlumnoServiceImpl implements AlumnoService {
     @Override
     @Transactional(readOnly = true)
     public AlumnoResponse obtenerPorId(Long id) {
-        return null;
+        log.info("Obteniendo alumno con id: {}", id);
+        return alumnoMapper.entidadAResponse(obtenerAlumno(id));
     }
 
     @Override
@@ -97,8 +98,7 @@ public class AlumnoServiceImpl implements AlumnoService {
 
         if (inscripcionRepository.existsByAlumnoId(id))
             throw new EntidadRelacionadaException(
-                    "No se puede eliminar el alumno ya que"+
-                            "tiene inscripciones asignadas");
+                    "No se puede eliminar el alumno porque tiene inscripciones asignadas");
 
         alumnoRepository.delete(alumno);
         alumnoRepository.flush();

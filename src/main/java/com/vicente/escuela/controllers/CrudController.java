@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 @RequiredArgsConstructor
+@Validated
 @ApiResponse(responseCode = "400", description = "Datos o parámetros inválidos",
         content = @Content(mediaType = "application/problem+json",
                 schema = @Schema(implementation = ProblemaDoc.class)))
