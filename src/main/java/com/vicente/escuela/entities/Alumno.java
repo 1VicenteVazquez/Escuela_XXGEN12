@@ -63,6 +63,7 @@ public class Alumno {
 
     public String obtenerNombreCompleto() {
         return String.join(
+                " ",
                 this.getNombre(),
                 this.getApellidoPaterno(),
                 this.getApellidoMaterno());
@@ -105,7 +106,7 @@ public class Alumno {
         StringCustomUtils.validarTamanio(matricula, 10, 10,
                 "La matricula es requerido y debe tener exactamente 10 caracteres");
 
-        this.email = email.toLowerCase().trim();
+        this.email = email.trim().toLowerCase(Locale.ROOT);
         this.matricula = matricula.trim();
     }
 
